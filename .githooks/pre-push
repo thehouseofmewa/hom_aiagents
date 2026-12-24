@@ -1,0 +1,12 @@
+#!/bin/sh
+# Stops direct pushes to main. Turn on once in each clone:
+#   git config core.hooksPath .githooks
+# It only guards against accidents: "git push --no-verify" skips it.
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "Direct push to main is blocked. Push a branch and open a pull request." >&2
+    exit 1
+  fi
+done
+exit 0
